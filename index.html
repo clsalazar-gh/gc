@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Catalog | Networking y Seguridad</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2d;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.1);
+      --line: rgba(255,255,255,0.12);
+      --text: #f3f7fb;
+      --muted: #a9b8c9;
+      --accent: #00c2ff;
+      --accent-2: #4de2c5;
+      --max: 1220px;
+      --radius: 20px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,194,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(77,226,197,0.14), transparent 24%),
+        linear-gradient(180deg, #06101c 0%, #091523 45%, #07111f 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 31, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #04101a;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 10px 24px rgba(0, 194, 255, 0.35);
+      flex: 0 0 auto;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      min-width: 0;
+    }
+
+    .brand-wordmark .main {
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f7fbff;
+      white-space: nowrap;
+    }
+
+    .brand-wordmark .sub {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      transition: 0.25s ease;
+    }
+
+    .nav-round {
+      width: 38px;
+      height: 38px;
+      padding: 0 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50% !important;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .nav-round.active {
+      color: var(--text);
+      border-color: rgba(0,194,255,0.55);
+      background: rgba(0,194,255,0.12);
+      box-shadow: 0 0 0 4px rgba(0,194,255,0.08);
+      animation: navPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes navPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.72;
+        transform: scale(0.96);
+      }
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero {
+      padding: 84px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--accent-2);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 720px;
+    }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,194,255,0.12), transparent 28%),
+        radial-gradient(circle at 80% 70%, rgba(133,76,255,0.12), transparent 32%);
+      pointer-events: none;
+    }
+
+    .hero-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-panel h2 {
+      margin: 0 0 18px;
+      font-size: 1.9rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .impact-metric {
+      display:grid;
+      grid-template-columns: 58% 42%;
+      align-items:start;
+      gap:8px;
+      margin-bottom:14px;
+    }
+
+    .impact-number {
+      font-size: clamp(7rem, 12vw, 11rem);
+      line-height: 0.82;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+      margin: 0;
+      text-align: right;
+      align-self: start;
+      background: linear-gradient(90deg, #39c8ff 0%, #4473ff 45%, #d000a9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    }
+
+    .impact-caption {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.35vw, 1.95rem);
+      font-weight: 900;
+      line-height: 0.94;
+      color: #f7fbff;
+      max-width: 100%;
+      text-transform: uppercase;
+      align-self: start;
+    }
+
+    .impact-detail {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 100%;
+    }
+
+    .impact-source {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
+      color: #8ea5ba;
+      line-height: 1.45;
+    }
+
+    section {
+      padding: 36px 0 20px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .section-description {
+      margin: 0;
+      color: var(--muted);
+      max-width: 850px;
+    }
+
+    .cert-grid,
+    .objective-grid,
+    .tech-grid,
+    .capability-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .cert-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .objective-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tech-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .capability-grid {
+      grid-template-columns: repeat(3, 1fr);
+      margin-bottom: 40px;
+    }
+
+    .ai-grid {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-bottom:70px;
+    }
+
+    .card {
+      position: relative;
+      display: block;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -60% auto;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(0,194,255,0.12), transparent 65%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,194,255,0.4);
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    }
+
+    .card-index {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,194,255,0.14);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .card .link-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .objective-card h3 {
+      font-size: 1.25rem;
+    }
+
+    .objective-phrase {
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .tech-card {
+      min-height: 250px;
+    }
+
+    .capability-card {
+      min-height: 220px;
+    }
+
+    .cert-card {
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+    }
+
+    .cert-card img {
+      width: 100%;
+      max-width: 150px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,0.25));
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer {
+      padding: 0 0 50px;
+    }
+
+    .footer-box {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .cert-grid,
+      .objective-grid,
+      .capability-grid,
+      .ai-grid,
+      .tech-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid {
+        align-items: start;
+      }
+
+      .hero-panel {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner,
+      .hero-grid,
+      .cert-grid,
+      .objective-grid,
+      .tech-grid,
+      .capability-grid,
+      .ai-grid {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+
+      .topbar-inner {
+        gap: 14px;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .container {
+        width: min(100% - 24px, var(--max));
+      }
+
+      .card,
+      .hero-panel {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .brand-wordmark .main {
+        font-size: 1.05rem;
+      }
+
+      .hero-panel {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="https://globalcatalog.cl/wp-content/uploads/2025/07/GlobalH_WW-scaled.png" alt="Global Catalog" style="height:52px;width:auto;object-fit:contain;display:block;max-width:min(42vw,420px);" />
+      </div>
+      <nav class="nav">
+        <a href="#" id="tourToggle" class="nav-round" title="Recorrido automático">R</a>
+        <a href="#certificaciones">Certificaciones</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#capacidades">Capacidades</a>
+        <a href="#ia">IA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Networking y Seguridad</div>
+          <h1>Infraestructura, conectividad y protección alineadas al objetivo real del negocio</h1>
+          <p style="font-size:1.55rem; line-height:1.2; color:#f7fbff; font-weight:700; letter-spacing:-0.01em; max-width:760px;">Innovación, Seguridad, Confianza.</p>
+        </div>
+        <aside class="hero-panel">
+          
+          <div class="impact-metric">
+            <p class="impact-caption" style="font-size:2rem;">Riesgo actual en seguridad y ciberseguridad: </p>
+            <p class="impact-number" style="font-size:7rem;">72%</p>
+          </div>
+          <p class="impact-detail" style="font-size:1.5rem; line-height:1.04; font-weight:800; color:#f3f7fb; margin-top:14px; max-width:100%; letter-spacing:-0.015em;">
+            El 72% de las empresas reportó aumento de riesgo cibernético, seguridad y networking.
+          </p>
+          <p class="impact-detail" style="font-size:1.15rem; line-height:1.48; color:#d0d9e5; margin-top:14px;">La exposición digital crece más rápido que las capacidades internas de defensa. Networking moderno y seguridad integrada ya no son opcionales.</p>
+          <div class="impact-source">
+            Referencia: World Economic Forum · Global Cybersecurity Outlook 2025<br />
+            Indicador basado en percepción empresarial global y tendencias actuales.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="certificaciones">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Certificaciones y partners</span>
+          <h2 class="section-title">Respaldo técnico y especialización vigente</h2>
+          <p class="section-description">
+            Certificaciones y acreditaciones que fortalecen la capacidad de Global Catalog para diseñar, implementar y operar soluciones de networking y seguridad.
+          </p>
+        </div>
+
+        <div class="cert-grid">
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/f6eed392-802f-4b04-bc2d-0d2ba43037fe/image.png" alt="Certificación 1" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/117174ca-2298-40a3-a23e-48d66b775cd0/image.png" alt="Certificación 2" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/56f0eacf-ff2f-45de-8983-471b4a8b3152/image.png" alt="Certificación 3" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/42182330-246a-49d3-a937-c10b40c582fd/image.png" alt="Certificación 4" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/161a1aa6-f098-475f-bd72-a7dd1882762c/image.png" alt="Certificación 5" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/da1f4885-e52d-43b5-b55e-69aa9b24da42/blob" alt="Certificación 6" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/f8d6004f-269c-4364-9e67-6e563560d9f2/blob" alt="Certificación 7" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/e0d94e28-24f7-40a7-a72c-ffe825bd5ad7/blob" alt="Certificación 8" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/9d2ba1b7-ac6e-4b7e-828e-2916a1f27f8a/blob" alt="Certificación 9" /></article>
+          <article class="card cert-card"><img src="https://images.credly.com/size/340x340/images/613864c1-fc6d-479c-b818-0c6ff98721e4/blob" alt="Certificación 10" /></article>
+          <article class="card cert-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuXY12Enad7ZYGiVsbfThZ2DDGRHia1fC8dQ&s" alt="Partner Badge" /></article>
+          <article class="card cert-card"><img src="https://i0.wp.com/www.1rti.com/wp-content/uploads/2019/02/PartnerReady-Insignia-revised.jpg?fit=718%2C718&ssl=1" alt="HPE Platinum Partner" /></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="objetivos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Objetivos del cliente</span>
+          <h2 class="section-title">Objetivos que activan la conversación</h2>
+          <p class="section-description">
+            Cada objetivo responde a una prioridad crítica del negocio. Continuidad, seguridad, crecimiento y eficiencia impulsados por tecnología diseñada para generar resultados reales.
+          </p>
+        </div>
+
+        <div class="objective-grid">
+          <a class="card objective-card" href="#tech-continuidad">
+            <span class="card-index">01</span>
+            <h3>Continuidad Operacional</h3>
+            <p class="objective-phrase">Mantener la empresa siempre conectada, sin interrupciones críticas.</p>
+            <div class="link-hint">Ver tecnologías asociadas ↓</div>
+          </a>
+
+          <a class="card objective-card" href="#tech-seguridad">
+            <span class="card-index">02</span>
+            <h3>Seguridad de la Red</h3>
+            <p class="objective-phrase">Proteger usuarios, datos y servicios frente a amenazas crecientes.</p>
+            <div class="link-hint">Ver tecnologías asociadas ↓</div>
+          </a>
+
+          <a class="card objective-card" href="#tech-rendimiento">
+            <span class="card-index">03</span>
+            <h3>Rendimiento y Experiencia</h3>
+            <p class="objective-phrase">Asegurar velocidad, estabilidad y buena experiencia digital.</p>
+            <div class="link-hint">Ver tecnologías asociadas ↓</div>
+          </a>
+
+          <a class="card objective-card" href="#tech-escalabilidad">
+            <span class="card-index">04</span>
+            <h3>Expansión y Escalabilidad</h3>
+            <p class="objective-phrase">Crecer a nuevas sedes y servicios sin rehacer la red.</p>
+            <div class="link-hint">Ver tecnologías asociadas ↓</div>
+          </a>
+
+          <a class="card objective-card" href="#tech-eficiencia">
+            <span class="card-index">05</span>
+            <h3>Eficiencia y Costos</h3>
+            <p class="objective-phrase">Optimizar recursos tecnológicos reduciendo costos operativos.</p>
+            <div class="link-hint">Ver tecnologías asociadas ↓</div>
+          </a>
+
+          <a class="card objective-card" href="#tech-transformacion">
+            <span class="card-index">06</span>
+            <h3>Transformación e Innovación</h3>
+            <p class="objective-phrase">Modernizar la red para habilitar nube, automatización y futuro digital.</p>
+            <div class="link-hint">Ver tecnologías asociadas ↓</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tecnologias">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Tecnologías clave</span>
+          <h2 class="section-title">Tecnologías que soportan cada objetivo</h2>
+          <p class="section-description">
+            Soluciones tecnológicas actuales para acelerar crecimiento, fortalecer seguridad y elevar continuidad operacional. Plataformas líderes implementadas con visión estratégica y foco en valor de negocio.
+          </p>
+        </div>
+
+        <div class="tech-grid">
+          <a class="card tech-card" id="tech-continuidad" href="#cap-ha-dc">
+            <span class="tag">Continuidad operacional</span>
+            <h3>Alta Disponibilidad y Redes de Datacenter</h3>
+            <p>Diseños resilientes con switching HPE Aruba Networking CX 10000, CX 9300 y administración unificada desde Aruba Central. Arquitecturas redundantes, telemetry y automatización para sostener servicios críticos con objetivos de disponibilidad tipo five nines.</p>
+            <div class="link-hint">Ver experiencia aplicada ↓</div>
+          </a>
+
+          <a class="card tech-card" id="tech-seguridad" href="#cap-micro-fw">
+            <span class="tag">Seguridad de la red</span>
+            <h3>Microsegmentación y Firewalls NGFW</h3>
+            <p>Protección Zero Trust con Aruba CX 10000 para microsegmentación distribuida, ClearPass Policy Manager para NAC y Aruba SSE para acceso seguro. Control este-oeste y norte-sur para reducir exposición, movimiento lateral y riesgo operativo.</p>
+            <div class="link-hint">Ver experiencia aplicada ↓</div>
+          </a>
+
+          <a class="card tech-card" id="tech-rendimiento" href="#cap-routing-qos">
+            <span class="tag">Rendimiento y experiencia</span>
+            <h3>Routing Inteligente, QoS y Observabilidad</h3>
+            <p>Operación de alto desempeño con Aruba Central AIOps, switching CX 8325 y access points Wi-Fi 7 HPE Aruba Networking. Priorización de tráfico, analítica predictiva y visibilidad end-to-end para mejorar experiencia digital.</p>
+            <div class="link-hint">Ver experiencia aplicada ↓</div>
+          </a>
+
+          <a class="card tech-card" id="tech-escalabilidad" href="#cap-sdwan-multisite">
+            <span class="tag">Expansión y escalabilidad</span>
+            <h3>SD-WAN y Gestión Multi-Sitio</h3>
+            <p>Expansión ágil con Aruba EdgeConnect SD-WAN, gateways Aruba 9000 Series y Aruba Central. Nuevas sedes en menor tiempo, políticas centralizadas y uso inteligente de MPLS, Internet y enlaces híbridos.</p>
+            <div class="link-hint">Ver experiencia aplicada ↓</div>
+          </a>
+
+          <a class="card tech-card" id="tech-eficiencia" href="#cap-automation-nac">
+            <span class="tag">Eficiencia y costos</span>
+            <h3>Automatización, NAC y Segmentación Dinámica</h3>
+            <p>Eficiencia operacional mediante Aruba Central, ClearPass y switching CX 6200/6300. Zero Touch Provisioning, cumplimiento de políticas y segmentación dinámica para reducir tiempos operativos y costos recurrentes.</p>
+            <div class="link-hint">Ver experiencia aplicada ↓</div>
+          </a>
+
+          <a class="card tech-card" id="tech-transformacion" href="#cap-sase-ztna">
+            <span class="tag">Transformación e innovación</span>
+            <h3>SASE, ZTNA e Integración Híbrida</h3>
+            <p>Evolución digital con Aruba SSE, EdgeConnect SD-WAN y Aruba Central. Acceso seguro desde cualquier lugar, integración con nube pública y operación convergente entre networking y seguridad.</p>
+            <div class="link-hint">Ver experiencia aplicada ↓</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="capacidades">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Capacidades Global Catalog</span>
+          <h2 class="section-title">Experiencia y capacidades para ponerlas en práctica</h2>
+          <p class="section-description">
+            Estas capacidades representan el conocimiento tangible del equipo: experiencia en marcas, despliegues, operación, integración
+            y diseño técnico para convertir la tecnología en resultados concretos para el cliente.
+          </p>
+        </div>
+
+        <div class="capability-grid">
+          <article class="card capability-card" id="cap-ha-dc">
+            <span class="tag">Alta Disponibilidad</span>
+            <h3>Arquitectura de Redes Empresariales y Alta Disponibilidad</h3>
+            <p>Experiencia en diseño, implementación y soporte de redes LAN, WAN y Datacenter con plataformas Aruba CX 10000, CX 9300 y CX 8325. Topologías redundantes, switching core/distribución y continuidad operacional para servicios críticos de alta exigencia.</p>
+            <div class="link-hint">Continuidad, resiliencia y operación segura</div>
+          </article>
+
+          <article class="card capability-card" id="cap-micro-fw">
+            <span class="tag">Ciberseguridad</span>
+            <h3>Seguridad Perimetral, Segmentación y Microsegmentación</h3>
+            <p>Implementación de controles avanzados con Fortinet, Palo Alto, Aruba CX 10000, ClearPass y VMware NSX. Segmentación por zonas, NAC, políticas Zero Trust y reducción del movimiento lateral en entornos corporativos.</p>
+            <div class="link-hint">Protección real sobre entornos productivos</div>
+          </article>
+
+          <article class="card capability-card" id="cap-routing-qos">
+            <span class="tag">Performance</span>
+            <h3>Routing, QoS, Performance y Monitoreo</h3>
+            <p>Capacidad técnica en routing dinámico, QoS y observabilidad con Aruba Central AIOps, CX 8325 y soluciones Wi-Fi Aruba. Optimización de tráfico crítico, estabilidad de aplicaciones y monitoreo proactivo extremo a extremo.</p>
+            <div class="link-hint">Redes pensadas para la experiencia del usuario</div>
+          </article>
+
+          <article class="card capability-card" id="cap-sdwan-multisite">
+            <span class="tag">Multi-Sede</span>
+            <h3>Conectividad Multi-Sede y Evolución WAN</h3>
+            <p>Despliegue de redes corporativas distribuidas con Aruba EdgeConnect SD-WAN, gateways Aruba 9000 y administración centralizada. Integración entre sucursales, contingencia de enlaces y expansión segura de nuevas operaciones.</p>
+            <div class="link-hint">Escalar sin perder control de la red</div>
+          </article>
+
+          <article class="card capability-card" id="cap-automation-nac">
+            <span class="tag">Automatización</span>
+            <h3>Automatización, Control de Acceso y Operación Eficiente</h3>
+            <p>Automatización operacional mediante Aruba Central, ClearPass y switching CX 6200/6300. Zero Touch Provisioning, cumplimiento normativo, control de dispositivos y reducción de tiempos operativos con mayor consistencia técnica.</p>
+            <div class="link-hint">Más eficiencia, menos fricción operativa</div>
+          </article>
+
+          <article class="card capability-card" id="cap-sase-ztna">
+            <span class="tag">Modernización</span>
+            <h3>Integración Híbrida, Acceso Seguro y Modernización</h3>
+            <p>Experiencia en adopción de Aruba SSE, EdgeConnect SD-WAN y arquitecturas híbridas. Acceso seguro desde cualquier ubicación, integración con nube pública y transformación de redes tradicionales hacia modelos modernos y escalables.</p>
+            <div class="link-hint">Networking preparado para el futuro digital</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ia">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Global Intelligence</span>
+          <h2 class="section-title">IA aplicada al dato, al negocio y a la operación</h2>
+          <p class="section-description">Global Intelligence, división de Global Catalog, integra inteligencia artificial con networking, ciberseguridad y procesos corporativos para transformar datos en decisiones, eficiencia operacional y nuevas capacidades de negocio. Inspirado en el enfoque presentado por Global Intelligence: IA para el negocio, personas y rentabilización de datos.</p>
+        </div>
+
+        <div class="ai-grid">
+          <article class="card">
+            <span class="tag">IT + Networking</span>
+            <h3>AIOps y Redes Inteligentes</h3>
+            <p>Correlación de eventos, análisis predictivo y telemetría para anticipar fallas, optimizar capacidad, mejorar experiencia digital y reducir incidentes sobre LAN, WAN, Wi-Fi y Datacenter.</p>
+            <div class="link-hint">Datos de red convertidos en acción</div>
+          </article>
+
+          <article class="card">
+            <span class="tag">OT + Industria</span>
+            <h3>Operación Industrial y Continuidad</h3>
+            <p>Visión computacional, mantenimiento predictivo, control operacional y monitoreo de riesgos para plantas, logística, puertos, minería, retail y procesos críticos conectados.</p>
+            <div class="link-hint">IA conectada al mundo físico</div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Seguridad</span>
+            <h3>Detección y Respuesta Inteligente</h3>
+            <p>Modelos de IA para detección de anomalías, priorización de alertas, fraude, accesos sospechosos y fortalecimiento de SOC/NOC con respuesta más rápida y contextual.</p>
+            <div class="link-hint">Más velocidad, menos ruido</div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Administración</span>
+            <h3>Procesos Financieros y Backoffice</h3>
+            <p>Automatización documental, conciliaciones, forecasting, análisis financiero, atención interna y asistentes corporativos conectados a políticas y bases de conocimiento.</p>
+            <div class="link-hint">Eficiencia transversal</div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Clientes</span>
+            <h3>Experiencia y Crecimiento Comercial</h3>
+            <p>Chatbots avanzados, recomendación, analítica comercial, segmentación, predicción de fuga y atención omnicanal integrada con CRM y canales digitales.</p>
+            <div class="link-hint">IA orientada a ingresos</div>
+          </article>
+
+          <article class="card">
+            <span class="tag">Modelo de entrega</span>
+            <h3>POC Ágil y Escalamiento</h3>
+            <p>Identificación de caso de uso, ejecución rápida y resultados medibles en semanas, evolucionando luego a operación productiva y gobierno de datos e IA.</p>
+            <div class="link-hint">Del piloto al valor real</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-box">
+      <div>Global Catalog · Networking y Seguridad</div>
+      <div>Innovación, Seguridad, Confianza.</div>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const SCROLL_SPEED = 18;
+      const IDLE_RESUME_DELAY = 60000;
+      const BOTTOM_WAIT = 20000;
+      const RETURN_TOP_DURATION = 2200;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      const scrollEl = document.scrollingElement || document.documentElement;
+      const toggleBtn = document.getElementById('tourToggle');
+
+      let tourMode = false;
+      let autoScrollEnabled = false;
+      let animationFrameId = null;
+      let resumeTimer = null;
+      let bottomTimer = null;
+      let lastFrameTime = 0;
+      let activationTimestamp = 0;
+      let isReturningToTop = false;
+      let lastMouseX = 0;
+      let lastMouseY = 0;
+      let currentAutoY = 0;
+
+      function getScrollTop() {
+        return window.pageYOffset || scrollEl.scrollTop || 0;
+      }
+
+      function setScrollTop(value) {
+        const y = Math.max(0, value);
+        window.scrollTo(0, y);
+        scrollEl.scrollTop = y;
+      }
+
+      function getMaxScroll() {
+        return Math.max(0, scrollEl.scrollHeight - window.innerHeight);
+      }
+
+      function clearAllTimers() {
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        if (resumeTimer) clearTimeout(resumeTimer);
+        if (bottomTimer) clearTimeout(bottomTimer);
+        animationFrameId = null;
+        resumeTimer = null;
+        bottomTimer = null;
+        lastFrameTime = 0;
+      }
+
+      function updateButtonState() {
+        if (toggleBtn) toggleBtn.classList.toggle('active', tourMode);
+      }
+
+      function scheduleResume() {
+        if (!tourMode) return;
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => {
+          if (!tourMode) return;
+          startAutoScroll();
+        }, IDLE_RESUME_DELAY);
+      }
+
+      function pauseAutoScroll(scheduleNext = true) {
+        autoScrollEnabled = false;
+        isReturningToTop = false;
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        if (bottomTimer) clearTimeout(bottomTimer);
+        animationFrameId = null;
+        bottomTimer = null;
+        lastFrameTime = 0;
+
+        if (scheduleNext) {
+          scheduleResume();
+        }
+      }
+
+      function handleUserActivity() {
+        if (!tourMode) return;
+        pauseAutoScroll(true);
+      }
+
+      function smoothReturnToTop() {
+        const startY = getScrollTop();
+        const startTime = performance.now();
+        isReturningToTop = true;
+
+        function step(now) {
+          if (!autoScrollEnabled || !isReturningToTop) return;
+          const progress = Math.min((now - startTime) / RETURN_TOP_DURATION, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const nextY = startY * (1 - eased);
+          currentAutoY = nextY;
+          setScrollTop(nextY);
+
+          if (progress < 1) {
+            animationFrameId = requestAnimationFrame(step);
+          } else {
+            isReturningToTop = false;
+            currentAutoY = 0;
+            lastFrameTime = 0;
+            animationFrameId = requestAnimationFrame(runAutoScroll);
+          }
+        }
+
+        animationFrameId = requestAnimationFrame(step);
+      }
+
+      function runAutoScroll(timestamp) {
+        if (!autoScrollEnabled || isReturningToTop) return;
+
+        const maxScroll = getMaxScroll();
+        if (maxScroll <= 0) return;
+
+        if (!lastFrameTime) {
+          lastFrameTime = timestamp;
+          currentAutoY = getScrollTop();
+        }
+
+        const deltaSeconds = (timestamp - lastFrameTime) / 1000;
+        lastFrameTime = timestamp;
+
+        currentAutoY = Math.min(currentAutoY + SCROLL_SPEED * deltaSeconds, maxScroll);
+        setScrollTop(currentAutoY);
+
+        if (currentAutoY >= maxScroll - 1) {
+          bottomTimer = setTimeout(() => {
+            if (!autoScrollEnabled || !tourMode) return;
+            smoothReturnToTop();
+          }, BOTTOM_WAIT);
+          return;
+        }
+
+        animationFrameId = requestAnimationFrame(runAutoScroll);
+      }
+
+      function startAutoScroll() {
+        if (!tourMode) return;
+        if (resumeTimer) clearTimeout(resumeTimer);
+        if (bottomTimer) clearTimeout(bottomTimer);
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+        autoScrollEnabled = true;
+        isReturningToTop = false;
+        activationTimestamp = Date.now();
+        lastFrameTime = 0;
+        currentAutoY = getScrollTop();
+
+        if (getMaxScroll() > 0) {
+          animationFrameId = requestAnimationFrame(runAutoScroll);
+        }
+      }
+
+      window.addEventListener('wheel', handleUserActivity, { passive: true });
+      window.addEventListener('touchstart', handleUserActivity, { passive: true });
+      window.addEventListener('keydown', handleUserActivity, { passive: true });
+
+      window.addEventListener('mousemove', (event) => {
+        const now = Date.now();
+        const dx = Math.abs(event.clientX - lastMouseX);
+        const dy = Math.abs(event.clientY - lastMouseY);
+        lastMouseX = event.clientX;
+        lastMouseY = event.clientY;
+
+        if (!tourMode) return;
+        if (now - activationTimestamp < 1500) return;
+        if (dx < 3 && dy < 3) return;
+
+        handleUserActivity();
+      }, { passive: true });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          tourMode = !tourMode;
+
+          if (tourMode) {
+            startAutoScroll();
+          } else {
+            clearAllTimers();
+            autoScrollEnabled = false;
+            isReturningToTop = false;
+          }
+
+          updateButtonState();
+        });
+      }
+
+      window.addEventListener('load', updateButtonState);
+    })();
+  </script>
+</body>
+</html>
